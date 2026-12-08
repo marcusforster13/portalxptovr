@@ -1,6 +1,26 @@
 // Cada fase do portal. Para incluir uma nova, copie um bloco, troque os textos e ponha as fotos em img/<id>-0..4.webp
 window.FASES = [
   {
+    id: 'fase00', n: '00', titulo: 'Treinamento Básico', tema: 'Controles e interações', destaque: 'Comece por aqui',
+    url: 'https://fase00vr.vercel.app', monitor: true,
+    periodo: 'Dia', local: 'Pátio de instrução fictício no Rio de Janeiro', duracao: '10 a 15 min',
+    resumo: 'Antes das ocorrências, um pátio de instrução com dois instrutores ensina tudo o que as fases 01 a 06 pedem: andar, conversar, usar o rádio, abrir portas, a lanterna e a arma no estande.',
+    ocorrencia: 'O aluno chega a um pátio de instrução de dia. São 10 estações em sequência; cada uma explica o controle certo para o aparelho em uso (Meta Quest, computador ou celular), pede a ação e só avança quando o aluno consegue. No fim, o tempo total e o link para a Fase 01.',
+    treina: [
+      'Olhar em volta, andar e girar sem enjoar',
+      'Usar os marcadores e conversar com o instrutor escolhendo a resposta',
+      'Abrir o menu, chamar a central pelo rádio e conferir o checklist',
+      'Abrir portas, pegar objetos e usar a lanterna num lugar escuro',
+      'No estande: sacar, mirar, atirar só nos alvos de ameaça, recarregar e guardar a arma',
+      'Dar a ordem verbal antes de qualquer uso da força'
+    ],
+    variacoes: [],
+    modos: ['Treino guiado: 10 estações em sequência', 'Instruções próprias para Meta Quest, computador e celular', 'Nada desconta pontos: cada estação só avança quando o aluno consegue'],
+    base: ['Lei 13.060/2014 (uso dos instrumentos de menor potencial ofensivo)', 'Portaria Interministerial nº 4.226/2010 (diretrizes sobre o uso da força)'],
+    sensivel: 'Treino de tiro em alvos de papel no estande, sem pessoas como alvo. Lugar e instrutores fictícios.',
+    cobre: ['Controles do Quest', 'Rádio e menu', 'Lanterna', 'Estande de tiro']
+  },
+  {
     id: 'casa', n: '01', titulo: 'A Casa em Silêncio', tema: 'Violência doméstica',
     url: 'https://violenciadomestica-kappa.vercel.app', monitor: true,
     periodo: 'Noite', local: 'Casa num condomínio do Rio de Janeiro', duracao: '15 a 25 min + debriefing',

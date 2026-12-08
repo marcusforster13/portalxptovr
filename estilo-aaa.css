@@ -141,3 +141,7 @@ body.pronto .linha>span{transform:none}
 /* aviso do teste pre-aula */
 .pre-aula{margin:-1.6rem 0 2.4rem;padding:1rem 1.2rem;border-radius:14px;border:1px solid rgba(0,212,230,.3);background:rgba(0,212,230,.06);color:#c3cbdb}
 .pre-aula a{color:var(--ciano2);font-weight:600}
+
+/* Fase 00: destaque "comece por aqui" */
+.fase-destaque{display:inline-block;width:max-content;align-self:flex-start;justify-self:start;margin-bottom:.5rem;font:700 .72rem var(--f-tit);letter-spacing:.16em;color:#1a1100;background:var(--ambar);padding:.35em .8em;border-radius:999px;position:relative;z-index:2}
+.fase.fase-comece{border-color:rgba(255,181,71,.55);box-shadow:0 0 0 1px rgba(255,181,71,.25),0 18px 60px -20px rgba(255,181,71,.35)}

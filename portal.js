@@ -3,7 +3,7 @@
   const $ = s => document.querySelector(s);
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const VERSAO = '20261125a';   // troque ao substituir fotos ou vídeos (o cache guarda por 7 dias)
+  const VERSAO = '20261208a';   // troque ao substituir fotos ou vídeos (o cache guarda por 7 dias)
   const img = (id, i, t) => `img/${id}-${i}${t === 'hd' ? '-hd' : t ? '-sm' : ''}.webp?v=${VERSAO}`;
   // 800, 1600 e 1920 px: o navegador escolhe pela tela. A foto do cartao preenche um quadro mais alto que 16:9, entao ocupa ~1180 px de largura
   const fontes = (id, i) => `${img(id, i, true)} 800w, ${img(id, i)} 1600w, ${img(id, i, 'hd')} 1920w`;
@@ -50,13 +50,13 @@
     if (!reduzido) timer = setTimeout(() => mostrar((atual + 1) % F.length), DUR);
   }
   document.addEventListener('visibilitychange', () => { const v = fundo.querySelectorAll('video')[atual]; if (!v) return; document.hidden ? v.pause() : v.play().catch(() => { }); });
-  mostrar(4); // começa pela escola
+  mostrar(Math.max(0, F.findIndex(f => f.id === 'ciep'))); // começa pela escola
 
   /* cartões: seleção de missão */
   const lista = $('#listaFases');
   const SETA = '<svg class="seta" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   F.forEach(f => {
-    const c = el('article', 'fase');
+    const c = el('article', f.destaque ? 'fase fase-comece' : 'fase');
     c.dataset.periodo = f.periodo;
     c.innerHTML = `
       <div class="fase-img" data-abrir="${f.id}" role="button" tabindex="0" aria-label="Detalhes de ${esc(f.titulo)}">
@@ -70,6 +70,7 @@
       </div>
       <div class="fase-corpo">
         <span class="fase-numero" aria-hidden="true">${f.n}</span>
+        ${f.destaque ? `<span class="fase-destaque">★ ${esc(f.destaque.toUpperCase())}</span>` : ''}
         <span class="fase-tema">// ${esc(f.tema.toUpperCase())}</span>
         <h3>${esc(f.titulo)}</h3>
         <p class="fase-resumo">${esc(f.resumo)}</p>

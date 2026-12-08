@@ -4,7 +4,7 @@
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fmt = s => { s = Math.max(0, s || 0); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`; };
-  const NOMES_FASE = { casa: 'Fase 01 · A Casa em Silêncio', leiseca: 'Fase 02 · Operação Lei Seca', cassino: 'Fase 03 · Cassino Clandestino', busca: 'Fase 04 · Busca e Apreensão', ciep: 'Fase 05 · A Mensagem', favela: 'Fase 06 · Favela' };
+  const NOMES_FASE = { fase00: 'Fase 00 · Treinamento Básico', casa: 'Fase 01 · A Casa em Silêncio', leiseca: 'Fase 02 · Operação Lei Seca', cassino: 'Fase 03 · Cassino Clandestino', busca: 'Fase 04 · Busca e Apreensão', ciep: 'Fase 05 · A Mensagem', favela: 'Fase 06 · Favela' };
   const NOMES_MODO = { historia: 'História (guiado)', treino: 'Treino (com dicas)', avaliacao: 'Avaliação (sem dicas)', exploracao: 'Exploração' };
 
   let peer = null, conn = null, codigo = '', info = null, est = null, estVivo = null, tAtual = 0, tRelogio = 0, origemEsp = '*', iframePronto = false;
